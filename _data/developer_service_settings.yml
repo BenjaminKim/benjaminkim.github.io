@@ -1,0 +1,41 @@
+# 블로그 전용 링크와 JSON-LD 설정. 변경 후 블로그 루트에서 실행한다.
+# mise exec -- ../activeholders/bin/sync-developer-services benjaminkim.github.io
+tracking:
+  utm_source: jehopage
+  utm_medium: blog
+  utm_campaign: v3
+services:
+  withcoffee:
+    type: MobileApplication
+    application_category: LifestyleApplication
+    operating_system: iOS, Android
+  campus_couple:
+    link_id: about-campus-couple-app
+    type: MobileApplication
+    application_category: LifestyleApplication
+    operating_system: Android
+  activeholders:
+    link_id: about-activeholders-app
+    type: WebApplication
+    application_category: FinanceApplication
+    operating_system: Web
+  mykoreamap:
+    type: WebApplication
+    application_category: TravelApplication
+    operating_system: Web
+  koreaarchive:
+    link_id: about-koreaarchive-app
+    type: WebApplication
+    application_category: EducationalApplication
+    operating_system: Web
+  moza:
+    url: https://apps.apple.com/kr/app/moza-editor/id6757701471
+    tracking:
+      ct: jehopage_blog
+    type: MobileApplication
+    application_category: GraphicsApplication
+    operating_system: iOS
+  spellstart:
+    type: MobileApplication
+    application_category: EducationalApplication
+    operating_system: iOS

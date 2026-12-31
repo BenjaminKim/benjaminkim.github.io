@@ -1,5 +1,6 @@
 require "json"
 require "minitest/autorun"
+require "nokogiri"
 
 class JsonLdTest < Minitest::Test
   SITE_DIR = File.expand_path("../_site", __dir__)
@@ -43,7 +44,27 @@ class JsonLdTest < Minitest::Test
 
     assert_graph_type graph, "ProfilePage"
     assert_graph_type graph, "BreadcrumbList"
-    assert_operator graph.count { |node| %w[MobileApplication WebApplication].include?(node["@type"]) }, :>=, 8
+    apps = graph.select { |node| %w[SoftwareApplication MobileApplication WebApplication].include?(node["@type"]) }
+    html = File.read(File.join(SITE_DIR, "about/index.html"))
+    refute_match(/어썸블로그|인앱택스|awesomeblogs\.jeho\.page|tax\.jeho\.page/, html)
+    page = Nokogiri::HTML(html)
+    cards = page.css("#developer-projects .developer-project-card")
+    refute_empty cards
+    assert_empty page.css("#developer-projects [aria-current=true]")
+    assert_equal cards.map { |card| card.at_css("h3").text }, apps.map { |app| app.fetch("name") }
+    cards.zip(apps).each do |card, app|
+      assert_equal "https://jeho.page/#software-#{card['id'].delete_prefix('project-')}", app.fetch("@id")
+      assert_equal app.fetch("description"), card.at_css("p").text
+      assert_equal app.fetch("url").split("?").first, card.at_css("a")["href"].split("?").first
+      if (image = card.at_css("img"))
+        assert_equal app.dig("image", "url"), "https://jeho.page#{image['src']}"
+        assert File.file?(File.join(SITE_DIR, image["src"]))
+      else
+        assert_nil app["image"]
+      end
+    end
+    assert_equal "https://activeholders.com?utm_source=jehopage&utm_medium=blog&utm_campaign=v3", page.at_css("#about-activeholders-app")["href"]
+    assert_equal "https://apps.apple.com/kr/app/moza-editor/id6757701471?ct=jehopage_blog", page.at_css("#project-moza a")["href"]
   end
 
   def test_post_graph_describes_blog_post_and_breadcrumb

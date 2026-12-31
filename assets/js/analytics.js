@@ -29,7 +29,6 @@ document.addEventListener('DOMContentLoaded', function () {
     trackButtonClick('jeho-email', 'jeho_email_button');
     trackButtonClick('footer-coffee-app', 'footer_coffee_app');
     trackButtonClick('footer-activeholders-app', 'footer_activeholders_app');
-    trackButtonClick('footer-awesome-blogs-app', 'footer_awesome_blogs_app');
     trackButtonClick('footer-spellstart-app', 'footer_spellstart_app');
     trackButtonClick('footer-mykoreamap-app', 'footer_mykoreamap_app');
     trackButtonClick('about-coffee-app', 'about_coffee_app');

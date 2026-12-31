@@ -5,5 +5,10 @@
 <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
 
 {% if page.permalink == '/about/' %}
-  {% include tailwind-head.html %}
+  <link rel="stylesheet" href="{{ '/assets/css/developer_services.css' | relative_url }}">
+  <style>
+    .page-content { container-type: inline-size; }
+    #projects-section { margin-block: 2rem; margin-inline: calc(50% - 50cqw); }
+    #projects-section * { box-sizing: border-box; }
+  </style>
 {% endif %}

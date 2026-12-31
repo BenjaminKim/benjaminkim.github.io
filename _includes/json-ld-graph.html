@@ -172,9 +172,9 @@
       "@id": {{ home_url | append: "#software-" | append: app.id | jsonify }},
       "url": {{ app.url | jsonify }},
       "name": {{ app.name | jsonify }},
-      "description": {{ app.description | jsonify }},
-      "applicationCategory": {{ app.application_category | jsonify }},
-      "operatingSystem": {{ app.operating_system | jsonify }},
+      "description": {{ app.description | jsonify }},{% if app.application_category %}
+      "applicationCategory": {{ app.application_category | jsonify }},{% endif %}{% if app.operating_system %}
+      "operatingSystem": {{ app.operating_system | jsonify }},{% endif %}
       "creator": {
         "@id": {{ home_url | append: "#person" | jsonify }}
       }{% if app.image %},
